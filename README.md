@@ -9,7 +9,7 @@ Bina Nusantara University, which benchmarked four CNN architectures on
 real-world marketplace photos. The app serves the trained models through a
 FastAPI backend, a Next.js web client, and a Flutter Android client.
 
-![Web app: classification result, four-model comparison, and Grad-CAM](docs/screenshots/02-hasil.png)
+![Web app classifying a Plakat betta: all four models agree after the crop is adjusted](docs/screenshots/result-consensus.png)
 
 ## Research results
 
@@ -50,7 +50,15 @@ Latency: batch 1, 100 iterations, single CPU thread.
 - **Raw results table** that copies as TSV for spreadsheets.
 - **Android app** (Flutter) that calls the same backend.
 
-<img src="docs/screenshots/10-mobile.png" alt="Mobile layout" width="280">
+### Why the crop step matters
+
+The same photo used as-is (only 52% of it reaches the model after
+CenterCrop) splits the models 2–2 between Halfmoon and Plakat, and the
+ResNet50 Grad-CAM concentrates on the tail. After the crop is adjusted to
+cover the whole fish (77%), all four models agree on Plakat (screenshot
+above). The app surfaces that disagreement instead of hiding it.
+
+![Same photo without crop adjustment: models split, Grad-CAM heatmap on the tail](docs/screenshots/gradcam-heatmap.png)
 
 ## Tech stack
 
