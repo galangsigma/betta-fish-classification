@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+.dart_tool/
+build/
+.gradle/
+
+# Local environment and IDE files
+.env.local
+.env*.local
+local.properties
+*.iml
+.idea/
+.vscode/
+*.tsbuildinfo
+.flutter-plugins-dependencies
+
+# Model weights (16-106 MB each)
+*.pth
+*.pt
+*.onnx
+
+# Test output
+frontend/e2e/screenshots/

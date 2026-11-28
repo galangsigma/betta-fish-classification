@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/*
+  Sistem visual SiCupang: editorial, terang, minimal.
+
+  Prinsipnya: satu warna aksen, tipografi sebagai elemen utama, pemisah
+  berupa garis setebal 1px, tanpa gradien atau bayangan berlebihan. Warna
+  kelas dibuat redup (tanah) supaya data tetap terbaca tanpa membuat
+  halaman terlihat ramai.
+*/
+
+@theme {
+  /* permukaan */
+  --color-paper: #f3f2ed;
+  --color-paper-2: #ebe9e2;
+  --color-card: #ffffff;
+
+  /* teks */
+  --color-ink: #14150f;
+  --color-ink-2: #55564e;
+  /* Dinaikkan dari #8b8c82 (3.04 di kertas, 3.40 di kartu) supaya lolos
+     WCAG AA 4.5:1 di ketiga latar yang dipakai: kertas 5.11, kertas-2 4.71,
+     kartu 5.73. Tetap paling pudar di antara ketiga tingkat tinta. */
+  --color-ink-3: #66675e;
+
+  /* garis */
+  --color-line: #e2e1d9;
+  --color-line-2: #cdccc2;
+
+  /* aksen tunggal */
+  --color-accent: #5a9430;
+  --color-accent-2: #48771f;
+  --color-accent-soft: #eef3e6;
+
+  /* warna kelas: redup, cukup berbeda satu dengan lain */
+  --color-clay: #a8552f;
+  --color-teal: #2f6b7a;
+  --color-ochre: #8a6d20;
+  --color-plum: #6b5b86;
+
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-ui), ui-monospace, monospace;
+
+  --animate-rise: rise 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-fade: fade 0.28s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "cv11", "ss01";
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fokus keyboard yang jelas tapi tidak berisik. */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+* {
+  scrollbar-color: var(--color-line-2) transparent;
+  scrollbar-width: thin;
+}
+
+/* ---------------------------------------------------------------
+   Utilitas
+   --------------------------------------------------------------- */
+
+/* Kartu dasar: putih, satu garis, sudut lembut. Tanpa bayangan. */
+@utility card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+}
+
+/* Label kecil di atas blok konten. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+/* Chip garis tipis, seperti label ukuran pada papan tipografi. */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--color-ink-2);
+  background-color: var(--color-card);
+}
+
+/* Tombol utama: blok tinta, tanpa warna cerah.
+   min-height 44px adalah sasaran sentuh minimum (antislop R-03). Tanpa itu
+   tombol ini hanya 34px, dan di layar sentuh itu terlalu kecil. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease;
+}
+
+@utility btn-solid {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  border: 1px solid var(--color-ink);
+}
+
+@utility btn-solid-hover {
+  background-color: #000;
+}
+
+@utility btn-line {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-line-2);
+}
+
+/* Judul display: rapat, berat sedang. Ukuran diatur per pemakaian. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+@utility hairline-t {
+  border-top: 1px solid var(--color-line);
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

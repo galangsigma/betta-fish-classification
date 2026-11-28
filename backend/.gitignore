@@ -1,0 +1,11 @@
+# Virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Bobot model: ukurannya 16-106 MB per file, jangan masuk git biasa.
+# Untuk deploy, unggah langsung ke host (Hugging Face Spaces) atau pakai
+# Git LFS. Simpan salinan aslinya di folder runs/ hasil training.
+models/*.pth
+models/*.pt
+models/*.onnx
