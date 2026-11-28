@@ -9,7 +9,7 @@ Bina Nusantara University, which benchmarked four CNN architectures on
 real-world marketplace photos. The app serves the trained models through a
 FastAPI backend, a Next.js web client, and a Flutter Android client.
 
-![Web app classifying a Plakat betta: all four models agree after the crop is adjusted](docs/screenshots/result-consensus.png)
+![Web app classifying a Plakat betta with 93.5% confidence, all four models in agreement, and a Grad-CAM heatmap](docs/screenshots/result.png)
 
 ## Research results
 
@@ -50,18 +50,7 @@ Latency: batch 1, 100 iterations, single CPU thread.
 - **Raw results table** that copies as TSV for spreadsheets.
 - **Android app** (Flutter) that calls the same backend.
 
-### Why the crop step matters
-
-Used as-is, this wide photo loses its head and front fins to CenterCrop
-(only 52% reaches the model), and the models split 2–2 between Halfmoon and
-Plakat. After the crop is adjusted to fit the whole fish, all four models
-agree on Plakat (screenshot above). The app surfaces that disagreement
-instead of hiding it.
-
-With the whole fish in view, the ResNet50 Grad-CAM heatmap concentrates on
-the body and fins rather than the background:
-
-![Grad-CAM heatmap on the whole fish after crop adjustment](docs/screenshots/gradcam-heatmap.png)
+<img src="docs/screenshots/mobile.png" alt="Mobile layout" width="280">
 
 ## Tech stack
 
@@ -152,3 +141,6 @@ node e2e/smoke.mjs
 - The dataset images are not included; they were collected from public
   marketplace listings and remain the sellers' property.
 - Photos uploaded to the app are processed in memory and never stored.
+- Betta photo in the screenshots: [DVJ Betta splendens 005](https://commons.wikimedia.org/wiki/File:DVJ_Betta_splendens_005.jpg)
+  by Daniella Vereeken, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/),
+  via Wikimedia Commons.
