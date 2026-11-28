@@ -52,13 +52,16 @@ Latency: batch 1, 100 iterations, single CPU thread.
 
 ### Why the crop step matters
 
-The same photo used as-is (only 52% of it reaches the model after
-CenterCrop) splits the models 2–2 between Halfmoon and Plakat, and the
-ResNet50 Grad-CAM concentrates on the tail. After the crop is adjusted to
-cover the whole fish (77%), all four models agree on Plakat (screenshot
-above). The app surfaces that disagreement instead of hiding it.
+Used as-is, this wide photo loses its head and front fins to CenterCrop
+(only 52% reaches the model), and the models split 2–2 between Halfmoon and
+Plakat. After the crop is adjusted to fit the whole fish, all four models
+agree on Plakat (screenshot above). The app surfaces that disagreement
+instead of hiding it.
 
-![Same photo without crop adjustment: models split, Grad-CAM heatmap on the tail](docs/screenshots/gradcam-heatmap.png)
+With the whole fish in view, the ResNet50 Grad-CAM heatmap concentrates on
+the body and fins rather than the background:
+
+![Grad-CAM heatmap on the whole fish after crop adjustment](docs/screenshots/gradcam-heatmap.png)
 
 ## Tech stack
 
